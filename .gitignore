@@ -17,3 +17,7 @@ dist/
 
 # Documento interno de un cliente: no va a un repo publico
 vanshelato/
+
+# Material de venta: no se publica en la web
+flyers/
+propuestas/
