@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://joedev10.github.io/sitemap.xml
+Sitemap: https://mjrdigital.net/sitemap.xml
