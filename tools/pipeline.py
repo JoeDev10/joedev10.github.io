@@ -34,7 +34,7 @@ except (AttributeError, OSError):
 
 SALIDA = Path(__file__).parent / "salida"
 PIPELINE = SALIDA / "pipeline.csv"
-MI_EJEMPLO = "https://joedev10.github.io/lubit/"
+MI_EJEMPLO = "https://mjrdigital.net/lubit/"
 
 CAMPOS = [
     "place_id", "negocio", "barrio", "telefono", "whatsapp",

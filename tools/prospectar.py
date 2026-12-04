@@ -38,7 +38,7 @@ from pathlib import Path
 # ── Configuración ──────────────────────────────────────────────────────────────
 
 MI_WHATSAPP = "5491144091981"   # tu número, el que recibe la respuesta
-MI_EJEMPLO = "https://joedev10.github.io/lubit/"
+MI_EJEMPLO = "https://mjrdigital.net/lubit/"
 
 # Rubros donde ya tenés un trabajo real para mostrar. Vender lo que ya hiciste
 # es mucho más fácil que vender una idea.
