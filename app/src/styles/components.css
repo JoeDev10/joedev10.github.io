@@ -168,6 +168,25 @@
 }
 .tag.star { color: #fff; background: var(--accent); border-color: var(--accent); }
 .tag.web { color: var(--signal); background: rgba(61,220,132,.08); border-color: rgba(61,220,132,.25); }
+.tile-foot.col { flex-direction: column; align-items: flex-start; gap: 12px; }
+.tile-line { font-size: 14.5px; line-height: 1.45; color: var(--text-2); }
+#videos .tag { white-space: normal; }
+
+/* viz: video de una propiedad */
+.v-video {
+  width: min(100%, 220px); aspect-ratio: 16 / 10; border-radius: 16px;
+  border: 1px solid var(--line-2);
+  background: linear-gradient(160deg, rgba(4, 68, 228, .45), rgba(10, 25, 58, .55));
+  display: grid; place-items: center;
+}
+.vv-play {
+  width: 46px; height: 46px; border-radius: 50%; background: var(--accent);
+  display: grid; place-items: center; box-shadow: 0 10px 28px var(--accent-glow);
+}
+.vv-play::before {
+  content: ''; border-style: solid; border-width: 7px 0 7px 12px;
+  border-color: transparent transparent transparent #fff; margin-left: 3px;
+}
 
 /* viz: chat */
 .v-chat { width: 100%; max-width: 440px; display: flex; flex-direction: column; gap: 8px; }
@@ -455,8 +474,25 @@
 .big-link:hover .arr { transform: translateX(.12em); }
 .big-link:hover { color: #dfe7ff; }
 .footer { margin-top: clamp(80px, 10vw, 140px); padding-block: 28px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px; font-family: var(--f-mono); font-size: 12px; color: var(--text-3); text-align: left; }
-.footer nav { display: flex; gap: 22px; }
+.footer nav { display: flex; flex-wrap: wrap; gap: 12px 22px; }
 .footer a:hover { color: var(--text); }
+
+/* Caso real, debajo de las demos. El bloque de testimonios queda en el
+   HTML, oculto, hasta que haya un comentario real para completar. */
+.caso { padding-top: clamp(36px, 5vw, 64px); padding-bottom: clamp(64px, 8vw, 110px); }
+.caso-card {
+  display: flex; align-items: center; justify-content: space-between; gap: 28px; flex-wrap: wrap;
+  padding: 28px 32px; border-radius: var(--r);
+  background: var(--surface); border: 1px solid var(--line);
+  transition: border-color .3s, transform .4s var(--ease-out);
+}
+.caso-card:hover { border-color: var(--line-2); transform: translateY(-4px); }
+.caso-card .kicker { margin-bottom: 10px; }
+.caso-card h2 { font-size: clamp(32px, 4vw, 48px); margin-bottom: 8px; }
+.caso-card p { max-width: 46ch; }
+.caso-card .go { display: inline-flex; align-items: center; gap: 8px; font-family: var(--f-head); font-weight: 700; color: var(--text); }
+.caso-card .go .ico { width: 18px; height: 18px; transition: transform .3s var(--ease-out); }
+.caso-card:hover .go .ico { transform: translate(3px, -3px); }
 
 /* ===== Botón fijo de WhatsApp (celular) ===== */
 .sticky-wa { display: none; }
@@ -564,6 +600,8 @@
   .bento { grid-template-columns: 1fr; }
   .tile { min-height: 250px; }
   .tile-foot { flex-direction: column-reverse; align-items: flex-start; gap: 10px; }
+  .tile-foot.col { flex-direction: column; }
+  .footer nav { justify-content: center; }
   .tile h3 br { display: none; }
   .try { flex-direction: column; align-items: stretch; }
   .try .btn { width: 100%; }
