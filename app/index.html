@@ -60,8 +60,9 @@
       { "@type": "Place", "name": "Florencio Varela, Buenos Aires" },
       { "@type": "Place", "name": "Argentina" }
     ],
-    "serviceType": ["Automatización con IA", "Agente de WhatsApp", "Diseño Web", "Sistemas de control de stock", "Catálogos y tiendas online con panel de administración", "Sistemas de pedidos online"],
+    "serviceType": ["Automatización con IA", "Agente de WhatsApp", "Diseño Web", "Edición de videos de propiedades", "Sistemas de control de stock", "Catálogos y tiendas online con panel de administración", "Sistemas de pedidos online"],
     "sameAs": [
+      "https://instagram.com/digital.mjr",
       "https://www.instagram.com/joelrodrigueznk",
       "https://github.com/JoeDev10"
     ],
@@ -79,6 +80,7 @@
       "@type": "ContactPoint",
       "contactType": "customer service",
       "telephone": "+54-9-11-4409-1981",
+      "email": "contacto.mjrdigital@gmail.com",
       "availableLanguage": "Spanish"
     },
     "hasOfferCatalog": {
@@ -87,7 +89,8 @@
       "itemListElement": [
         { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Arranque", "description": "Agente Básico de WhatsApp 24 h y página tipo link-in-bio, con hasta 2 cambios chicos por mes." } },
         { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Básico", "description": "Agente Básico 24 h, landing de una página, dominio .com.ar el primer año, hosting, SSL y una ronda de cambios." } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Completo", "description": "Agente que toma pedidos con Mercado Pago o turnos con seña, y web con panel para editar servicios y precios." } }
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Completo", "description": "Agente que toma pedidos con Mercado Pago o turnos con seña, y web con panel para editar servicios y precios." } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Edición de videos de propiedades", "description": "Videos de propiedades editados para inmobiliarias y martilleros, listos para publicar. El precio se consulta por WhatsApp." } }
       ]
     }
   }
@@ -351,6 +354,26 @@
 
         <article class="tile spot">
           <div class="viz" aria-hidden="true">
+            <div class="v-phone"><div class="vp-hero"></div><div class="vp-l"></div><div class="vp-l s"></div><div class="vp-row"><i></i><i></i></div><div class="vp-btn"></div></div>
+          </div>
+          <div class="tile-foot"><h3>Tu página web, <br>integrada al agente</h3><span class="tag web">si no tenés</span></div>
+        </article>
+
+        <article class="tile spot" id="videos">
+          <div class="viz" aria-hidden="true">
+            <div class="v-video"><span class="vv-play"></span></div>
+          </div>
+          <div class="tile-foot col">
+            <div>
+              <h3>Videos de propiedades</h3>
+              <p class="tile-line">Videos de tus propiedades editados rápido, listos para publicar y que el interesado te escriba.</p>
+            </div>
+            <span class="tag">inmobiliarias y martilleros</span>
+          </div>
+        </article>
+
+        <article class="tile spot">
+          <div class="viz" aria-hidden="true">
             <div class="v-cal">
               <div class="v-cal-grid">
                 <span></span><span class="busy"></span><span></span><span></span><span class="busy"></span><span></span><span></span>
@@ -385,13 +408,6 @@
             </div>
           </div>
           <div class="tile-foot"><h3>Pedidos <br>y cobros</h3><span class="tag">automatización</span></div>
-        </article>
-
-        <article class="tile spot">
-          <div class="viz" aria-hidden="true">
-            <div class="v-phone"><div class="vp-hero"></div><div class="vp-l"></div><div class="vp-l s"></div><div class="vp-row"><i></i><i></i></div><div class="vp-btn"></div></div>
-          </div>
-          <div class="tile-foot"><h3>Tu página web, <br>integrada al agente</h3><span class="tag web">si no tenés</span></div>
         </article>
 
         <article class="tile spot">
@@ -517,6 +533,32 @@
         <span class="about"><span class="av" aria-hidden="true">J</span>Soy Joel, de Hudson. Te contesto yo.</span>
       </div>
     </div>
+
+    <!-- Cliente real. Las demos de arriba siguen siendo de muestra. -->
+    <section class="wrap caso" id="caso" aria-labelledby="caso-title">
+      <a class="caso-card" href="https://amgfrio.com" target="_blank" rel="noopener noreferrer">
+        <div>
+          <p class="kicker">Cliente real</p>
+          <h2 id="caso-title">AMG Frío</h2>
+          <p>Web hecha por MJR Digital. Tinta Fundida y Lubit son demos: este sitio sí es de un cliente.</p>
+        </div>
+        <span class="go">Ver amgfrio.com <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a>
+
+      <!-- Joel: completar acá
+           Plantilla vacía a propósito. Cuando haya un comentario real,
+           sacá el atributo hidden y completá la cita, el nombre y el rubro.
+           No inventes cifras, nombres ni testimonios. -->
+      <div class="testimonios" hidden>
+        <h3>Comentarios de clientes</h3>
+        <figure>
+          <blockquote>
+            <p></p>
+          </blockquote>
+          <figcaption><cite></cite> · <span class="rubro"></span></figcaption>
+        </figure>
+      </div>
+    </section>
 
     <!-- CÓMO TRABAJO -->
     <section class="invert como" id="como" aria-labelledby="como-title">
@@ -655,6 +697,8 @@
           <span>© 2026 MJR Digital · Joel Rodriguez · Hudson, Buenos Aires</span>
           <nav aria-label="Contacto">
             <a href="https://wa.me/5491144091981?text=%C2%A1Hola!%20Quiero%20probar%20el%20agente%2015%20d%C3%ADas%20gratis" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <a href="mailto:contacto.mjrdigital@gmail.com">contacto.mjrdigital@gmail.com</a>
+            <a href="https://instagram.com/digital.mjr" target="_blank" rel="noopener noreferrer">Instagram</a>
             <a href="#top">Volver arriba ↑</a>
           </nav>
         </footer>
