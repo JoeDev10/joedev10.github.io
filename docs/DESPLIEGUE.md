@@ -14,7 +14,7 @@ GitHub Pages está configurado como **"Deploy from a branch"**: publica la
 repo **es** el sitio ya construido:
 
 ```
-index.html  assets/  img/  demo-stock/  robots.txt  sitemap.xml
+index.html  assets/  img/  demo-stock/  privacidad/  robots.txt  sitemap.xml
 ```
 
 Eso lo genera `npm run publicar` a partir del código que vive en `app/`.

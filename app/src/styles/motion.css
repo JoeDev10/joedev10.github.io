@@ -305,6 +305,8 @@ body.ready .hero h1 .w > span { animation-name: rise-blur; }
   transition: transform .45s var(--ease-expo);
 }
 .footer a:hover::after { transform: scaleX(1); transform-origin: 0 50%; }
+/* los links del nav miden 44px de alto: la línea va pegada al texto, no al borde */
+.footer nav a::after { left: 6px; right: 6px; bottom: 12px; }
 
 /* respeta a quien pide menos movimiento */
 @media (prefers-reduced-motion: reduce) {
