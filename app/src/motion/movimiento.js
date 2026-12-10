@@ -4,7 +4,8 @@
    cursor propio, riel de secciones, la red de puntos del hero
    y la cinta grande.
    Lo que sí depende del scroll vive en scroll.js, con GSAP.
-   Todo se apaga si el visitante pide menos movimiento.
+   Con "menos movimiento" se apagan la intro y el cursor; la red y la
+   cinta siguen, la cinta más lenta.
    ========================================================== */
 
 const body = document.body;
@@ -167,7 +168,9 @@ export function initRedHero() {
   const c = document.getElementById("net");
   if (!c) return;
 
-  if (reduce || maquinaJusta() || ahorrandoDatos()) {
+  // Va también con "menos movimiento": Windows lo trae apagado en muchas
+  // máquinas y la red quedaba invisible. Solo reacciona al mouse.
+  if (maquinaJusta() || ahorrandoDatos()) {
     c.classList.add("estatico");
     return;
   }
@@ -210,7 +213,11 @@ export function initCinta() {
 
   // se clona para que el loop no corte
   Array.from(track.children).forEach(n => track.appendChild(n.cloneNode(true)));
-  if (reduce) return;
+  // Con "menos movimiento" (Windows lo trae apagado en muchas máquinas)
+  // la cinta igual se desplaza, pero más lenta y sin inclinarse.
+  const base = reduce ? 0.35 : 0.9;
+  const empuje = reduce ? 0.2 : 0.55;
+  const inclina = !reduce;
 
   let ancho = 0, off = 0, last = scrollY, vel = 0, skew = 0, timer = 0;
   const medir = () => { ancho = track.scrollWidth / 2; };
@@ -221,11 +228,13 @@ export function initCinta() {
     const y = scrollY;
     const dv = y - last; last = y;
     vel += (dv - vel) * 0.18;
-    off = (off + 0.9 + vel * 0.55) % (ancho || 1);
+    off = (off + base + vel * empuje) % (ancho || 1);
     if (off < 0) off += ancho || 1;
     track.style.transform = "translate3d(" + (-off) + "px,0,0)";
-    skew += (Math.max(-5, Math.min(5, vel * 0.12)) - skew) * 0.12;
-    if (band) band.style.setProperty("--skew", skew.toFixed(2) + "deg");
+    if (inclina) {
+      skew += (Math.max(-5, Math.min(5, vel * 0.12)) - skew) * 0.12;
+      if (band) band.style.setProperty("--skew", skew.toFixed(2) + "deg");
+    }
     raf(tick);
   })();
 }
