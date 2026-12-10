@@ -1,0 +1,137 @@
+/* ==========================================================
+   MJR Digital — vitrinas
+   1. El celular del hero, con pinta de chat de WhatsApp de
+      verdad: fondo de dibujitos, globos blancos y verdes, hora
+      y tildes.
+   2. Las demos de las tarjetas de servicios que se rehicieron
+      para que se entiendan: agenda de la semana, panel de
+      precios y la web que manda al WhatsApp.
+   Va después de components.css y motion.css.
+   ========================================================== */
+
+/* ===== 1. Celular: chat de WhatsApp ===== */
+.ph-screen {
+  background: #efeae2 url("/img/fondo-chat.svg") repeat;
+  background-size: 210px;
+}
+.ph-status { background: #f6f6f6; color: #111b21; height: 46px; padding-top: 16px; }
+.ph-head { background: #f6f6f6; border-bottom: 1px solid #e3e3e3; }
+.ph-head b { color: #111b21; }
+.ph-head small { color: #667781; }
+.ph-chat { gap: 6px; padding: 12px 10px; }
+
+.pm {
+  max-width: 86%; padding: 6px 9px 7px; border-radius: 9px;
+  font-size: 13.5px; line-height: 1.35; color: #111b21;
+  box-shadow: 0 1px .5px rgba(11, 20, 26, .13);
+}
+.pm.user { background: #d9fdd3; color: #111b21; border-bottom-right-radius: 9px; border-top-right-radius: 0; }
+.pm.bot { background: #fff; color: #111b21; border-bottom-left-radius: 9px; border-top-left-radius: 0; }
+.pm.bot small { font-family: var(--f-sans); font-size: 11.5px; font-weight: 600; color: #027a63; margin-bottom: 1px; }
+.pm-t {
+  float: right; display: inline-flex; align-items: center; gap: 3px;
+  margin: 6px 0 -3px 10px;
+  font-size: 11px; line-height: 1; color: #667781; font-variant-numeric: tabular-nums;
+}
+.pm-t svg { width: 16px; height: 10px; color: #53bdeb; }
+.pm.typing { background: #fff; }
+.pm.typing i { background: #8696a0; }
+.slots { clear: both; padding-top: 8px; }
+.slot {
+  background: #fff; border: 1px solid #d1d7db; color: #027eb5;
+  font-family: var(--f-sans); font-size: 13px; font-weight: 600;
+}
+.slot:hover { background: #f0f2f5; }
+.slot.picked { background: #027a63; border-color: #027a63; color: #fff; }
+.ph-input {
+  margin: 0 10px 14px; border: 0; background: #fff; color: #667781;
+  box-shadow: 0 1px .5px rgba(11, 20, 26, .13);
+}
+
+/* ===== 2a. Agenda de la semana (turnos automáticos) ===== */
+.v-agenda { width: 100%; max-width: 310px; }
+.ag-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
+.ag-top b { font-family: var(--f-head); font-weight: 800; font-size: 15px; color: var(--text); letter-spacing: -.02em; }
+.ag-top span { font-size: 12px; color: var(--text-3); }
+.ag-grid { display: grid; grid-template-columns: 38px repeat(5, 1fr); gap: 4px; }
+.ag-grid > b {
+  display: grid; justify-items: center; padding-bottom: 4px;
+  font-size: 11px; font-weight: 500; color: var(--text-3);
+}
+.ag-grid > b i { font-style: normal; font-family: var(--f-head); font-weight: 800; font-size: 14px; color: var(--text); }
+.ag-grid > b.hoy, .ag-grid > b.hoy i { color: var(--accent-2); }
+.ag-grid > em { align-self: center; font-style: normal; font-size: 11px; color: var(--text-3); font-variant-numeric: tabular-nums; }
+.ag-grid > span {
+  height: 30px; border-radius: 6px; border: 1px dashed rgba(255,255,255,.16);
+  display: grid; place-items: center; overflow: hidden;
+  font-size: 11px; color: var(--text-2); white-space: nowrap;
+}
+.ag-grid > span:first-child { border: 0; }
+.ag-grid > span.oc { border: 0; background: rgba(255,255,255,.09); }
+.ag-grid > span.nuevo { animation: ag-nuevo 5s var(--ease-out) infinite; }
+@keyframes ag-nuevo {
+  0%, 30% { background: transparent; color: transparent; border-color: rgba(255,255,255,.16); transform: none; }
+  36% { transform: scale(1.12); }
+  40%, 92% { background: var(--accent); color: #fff; border-color: var(--accent); border-style: solid; transform: none; }
+  100% { background: transparent; color: transparent; }
+}
+.v-agenda .v-pill { text-align: left; font-size: 12px; }
+
+/* ===== 2b. Panel de precios (catálogo o tienda) ===== */
+.v-panel { max-width: 240px; }
+.pn-lista { padding: 4px 0; }
+.pn-lista li {
+  display: flex; justify-content: space-between; gap: 10px;
+  padding: 8px 12px; font-size: 12.5px; color: var(--text-2);
+}
+.pn-lista li + li { border-top: 1px solid var(--line); }
+.pn-lista b { display: grid; font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; }
+.pn-lista b > * { grid-area: 1 / 1; justify-self: end; text-decoration: none; }
+.pn-lista .edita { animation: pn-fila 4s var(--ease) infinite; }
+.pn-lista .edita s { animation: pn-viejo 4s infinite; }
+.pn-lista .edita ins { opacity: 0; color: var(--accent-2); animation: pn-nuevo 4s infinite; }
+@keyframes pn-fila { 0%, 25% { background: transparent; } 32%, 85% { background: rgba(91,140,255,.14); } 100% { background: transparent; } }
+@keyframes pn-viejo { 0%, 30% { opacity: 1; } 36%, 94% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes pn-nuevo { 0%, 32% { opacity: 0; } 38%, 92% { opacity: 1; } 100% { opacity: 0; } }
+.v-panel .pn-ok { padding-top: 4px; }
+
+/* ===== 2c. La web que manda al WhatsApp ===== */
+.v-web {
+  width: 100%; display: grid; grid-template-columns: 1fr auto 1fr;
+  align-items: center; gap: 18px;
+}
+.vw-sitio { border-radius: 12px; overflow: hidden; background: #f6f8fc; color: #0A193A; }
+.vw-bar { display: flex; align-items: center; gap: 5px; padding: 7px 10px; background: #e6eaf2; }
+.vw-bar i { width: 7px; height: 7px; border-radius: 50%; background: #c3cad8; }
+.vw-bar span { margin-left: 6px; font-size: 11px; color: #4d5870; }
+.vw-body { display: grid; gap: 4px; padding: 14px; }
+.vw-body b { font-family: var(--f-head); font-weight: 800; font-size: 15px; letter-spacing: -.02em; }
+.vw-body small { font-size: 11.5px; color: #4d5870; }
+.vw-servicios { display: flex; flex-wrap: wrap; gap: 5px; margin: 8px 0 10px; }
+.vw-servicios span { padding: 3px 8px; border-radius: 99px; background: #e3eafb; color: #0336b8; font-size: 11px; font-weight: 500; }
+.vw-boton {
+  justify-self: start; padding: 8px 13px; border-radius: 99px;
+  background: var(--accent); color: #fff; font-size: 12px; font-weight: 600;
+  animation: vw-toque 8s var(--ease-out) infinite;
+}
+.vw-flecha { width: 26px; height: 26px; color: var(--accent-2); transform: rotate(45deg); }
+.vw-chat { display: flex; flex-direction: column; gap: 8px; }
+.vw-chat .vb { max-width: 100%; }
+.vw-chat .vb.u { animation: vw-1 8s var(--ease-out) infinite; }
+.vw-chat .vb.b { animation: vw-2 8s var(--ease-out) infinite; }
+@keyframes vw-toque { 0%, 8% { transform: none; box-shadow: 0 0 0 0 rgba(91,140,255,0); } 12% { transform: scale(.94); box-shadow: 0 0 0 6px rgba(91,140,255,.35); } 18%, 100% { transform: none; box-shadow: 0 0 0 0 rgba(91,140,255,0); } }
+@keyframes vw-1 { 0%, 18% { opacity: 0; translate: 0 8px; } 24%, 90% { opacity: 1; translate: 0 0; } 97%, 100% { opacity: 0; } }
+@keyframes vw-2 { 0%, 38% { opacity: 0; translate: 0 8px; } 44%, 90% { opacity: 1; translate: 0 0; } 97%, 100% { opacity: 0; } }
+.tile-sub { margin-top: 6px; max-width: 48ch; font-size: 14px; line-height: 1.5; color: var(--text-2); }
+
+/* La tarjeta de la web es más alta: necesita aire para el ejemplo */
+.tile-wide .v-web { min-height: 190px; }
+
+@media (max-width: 860px) {
+  .bento > .tile:last-child { grid-column: 1 / -1; }
+}
+@media (max-width: 640px) {
+  .v-web { grid-template-columns: 1fr; gap: 10px; }
+  .vw-flecha { justify-self: center; transform: rotate(135deg); }
+  .bento > .tile:last-child { grid-column: auto; }
+}

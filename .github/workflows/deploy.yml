@@ -48,6 +48,10 @@ jobs:
       - name: Instalar dependencias
         run: npm ci
 
+      # Si una prueba falla, no se publica nada y la web sigue como estaba.
+      - name: Correr las pruebas
+        run: npm test
+
       - name: Construir el sitio sobre la raíz
         run: npm run publicar
 

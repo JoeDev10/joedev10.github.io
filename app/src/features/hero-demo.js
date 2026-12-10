@@ -7,7 +7,6 @@
      2. la línea de tiempo de la noche a la mañana
    ========================================================== */
 
-const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ---------- 1. El agente atendiendo en el celular del hero ---------- */
 export function initHeroPhone() {
@@ -29,6 +28,12 @@ export function initHeroPhone() {
     el.className = "pm " + cls;
     if (label) { const s = document.createElement("small"); s.textContent = label; el.appendChild(s); }
     el.appendChild(document.createTextNode(text));
+    // Hora y tildes, como en un chat de WhatsApp
+    const meta = document.createElement("span");
+    meta.className = "pm-t";
+    meta.textContent = clock.textContent;
+    if (cls === "user") meta.insertAdjacentHTML("beforeend", '<svg viewBox="0 0 18 11" aria-hidden="true"><path d="M1 6l3 3 6-7M7 8.5l1 .8 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+    el.appendChild(meta);
     chat.appendChild(el);
     return el;
   };
@@ -127,7 +132,9 @@ export function initLineaNoche() {
     raf = visible ? requestAnimationFrame(frame) : 0;
   }
 
-  if (reduceMotion) { set(1); return; }
+  // Antes, con "menos movimiento" (Windows lo trae apagado en muchas
+  // máquinas) la línea quedaba quieta y completa. Ahora la secuencia corre
+  // igual: es lenta, no hace scroll ni salta, y cuenta lo que hace el agente.
 
   new IntersectionObserver(entries => {
     entries.forEach(e => {

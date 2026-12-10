@@ -370,11 +370,13 @@ body.ready .hero h1 .w > span { animation-name: rise-blur; }
 
 /* ===== Menos movimiento: corta todo lo que se mueve solo ===== */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  /* Windows trae los efectos de animación apagados en muchas máquinas y
+     eso se lee como "menos movimiento". Se apaga lo que mueve la página
+     entera (intro, cursor, scroll suave, pegados, parallax: eso lo corta
+     main.js). Las demos chicas de las tarjetas, el celular y la noche
+     siguen andando, porque son las que explican el servicio. */
   html { scroll-behavior: auto; }
   .js [data-reveal] { opacity: 1; translate: none; }
   /* Sin GSAP no hay quien encienda la línea de los pasos. */
   .pasos-line i { transform: scaleX(1); }
-  .vb, .v-pill, .v-ok { opacity: 1 !important; animation: none !important; }
-  .vb.typing { display: none !important; }
 }

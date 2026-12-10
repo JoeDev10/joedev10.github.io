@@ -10,6 +10,7 @@ import "./styles/base.css";
 import "./styles/layout.css";
 import "./styles/components.css";
 import "./styles/motion.css";
+import "./styles/vitrinas.css";
 
 import { initAsistente } from "./features/asistente.js";
 import { initHeroPhone, initLineaNoche } from "./features/hero-demo.js";
