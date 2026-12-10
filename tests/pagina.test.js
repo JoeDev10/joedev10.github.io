@@ -77,7 +77,12 @@ describe("tarjetas de servicios", () => {
     expect(web.closest(".tile").querySelector(".tile-sub").textContent.length).toBeGreaterThan(30);
   });
 
-  it("el panel muestra precios y uno que se edita", () => {
+  it("las tarjetas no muestran precios ni montos", () => {
+    const conPlata = tarjetas().filter((t) => /\$\s?\d|seña/i.test(t.textContent)).map(titulo);
+    expect(conPlata).toEqual([]);
+  });
+
+  it("el panel muestra servicios y uno que se edita", () => {
     const filas = doc.querySelectorAll(".pn-lista li");
     expect(filas.length).toBe(3);
     const edita = doc.querySelector(".pn-lista .edita");
