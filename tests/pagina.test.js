@@ -50,6 +50,14 @@ describe("tarjetas de servicios", () => {
     ]);
   });
 
+  it("Tinta Fundida y Lubit figuran como clientes, no como demos", () => {
+    const seccion = doc.getElementById("demos");
+    expect(seccion.textContent).not.toMatch(/\bdemos?\b/i);
+    const etiquetas = [...seccion.querySelectorAll(".work-info span")].map((s) => s.textContent);
+    expect(etiquetas).toEqual(["cliente · impresión 3D", "cliente · celulares y turnos"]);
+    expect(doc.body.textContent).not.toMatch(/no clientes/i);
+  });
+
   it("no queda ningún link a la demo de stock", () => {
     expect(doc.querySelector('a[href*="demo-stock"]')).toBeNull();
     expect(existsSync(resolve("app/public/demo-stock"))).toBe(false);
