@@ -11,7 +11,7 @@
 #
 # CUANDO PAGES PASE A "GitHub Actions" (Settings → Pages → Source):
 #   - se puede borrar el job "construir" entero menos el build y el upload
-#   - se puede borrar de la raíz index.html, assets/, img/, demo-stock/,
+#   - se puede borrar de la raíz index.html, assets/, img/, 
 #     robots.txt, sitemap.xml, más _config.yml y scripts/publicar.mjs
 #   Está explicado en docs/DESPLIEGUE.md.
 name: Publicar el sitio
@@ -59,7 +59,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A index.html 404.html assets img demo-stock privacidad robots.txt sitemap.xml
+          git add -A index.html 404.html assets img privacidad robots.txt sitemap.xml
           if git diff --cached --quiet; then
             echo "El sitio publicado ya estaba al día."
           else

@@ -14,7 +14,7 @@ GitHub Pages está configurado como **"Deploy from a branch"**: publica la
 repo **es** el sitio ya construido:
 
 ```
-index.html  assets/  img/  demo-stock/  privacidad/  robots.txt  sitemap.xml
+index.html  assets/  img/  privacidad/  robots.txt  sitemap.xml
 ```
 
 Eso lo genera `npm run publicar` a partir del código que vive en `app/`.
@@ -44,7 +44,7 @@ En **Settings → Pages → Build and deployment → Source**, cambiar de
 *Deploy from a branch* a **GitHub Actions**. Con eso:
 
 - el workflow se simplifica: deja de commitear la raíz y solo sube `dist/`;
-- se puede borrar de la raíz `index.html`, `assets/`, `img/`, `demo-stock/`,
+- se puede borrar de la raíz `index.html`, `assets/`, `img/`,
   `robots.txt`, `sitemap.xml`, más `_config.yml` y `scripts/publicar.mjs`;
 - se termina el ruido de los commits automáticos y el repo queda limpio.
 
@@ -80,14 +80,14 @@ de `npm run publicar`.
 ```
 index.html                  EL SITIO PUBLICADO (generado, se commitea)
 assets/                     idem: JS y CSS con hash
-img/  demo-stock/           idem: copiados de app/public/
+img/           idem: copiados de app/public/
 robots.txt  sitemap.xml     idem
 _config.yml                 qué NO publica GitHub Pages
 
 app/                        el código fuente
   index.html                la entrada de Vite
   public/                   se copia tal cual al sitio
-    img/  demo-stock/  sitemap.xml  robots.txt
+    img/  sitemap.xml  robots.txt
   src/
     main.js                 enciende todo y decide qué se carga
     styles/

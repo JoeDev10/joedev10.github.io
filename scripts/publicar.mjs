@@ -3,7 +3,7 @@
  *
  * Hace falta porque GitHub Pages está en "Deploy from a branch" y publica la
  * raíz de master tal cual. Después de correr esto hay que commitear lo que
- * cambió (index.html, assets/, img/, demo-stock/, privacidad/, robots.txt, sitemap.xml).
+ * cambió (index.html, assets/, img/, privacidad/, robots.txt, sitemap.xml).
  *
  * Cuando Pages pase a "GitHub Actions", este script y la copia de la raíz
  * se pueden borrar: alcanza con el workflow publicando dist/.

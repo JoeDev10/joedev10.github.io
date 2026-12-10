@@ -50,6 +50,12 @@ describe("tarjetas de servicios", () => {
     ]);
   });
 
+  it("no queda ningún link a la demo de stock", () => {
+    expect(doc.querySelector('a[href*="demo-stock"]')).toBeNull();
+    expect(existsSync(resolve("app/public/demo-stock"))).toBe(false);
+    expect(readFileSync(resolve("app/public/sitemap.xml"), "utf8")).not.toMatch(/demo-stock/);
+  });
+
   it("ya no está la de control de stock", () => {
     expect(tarjetas().some((t) => /stock/i.test(t.textContent))).toBe(false);
     expect(doc.querySelector(".v-stock")).toBeNull();
