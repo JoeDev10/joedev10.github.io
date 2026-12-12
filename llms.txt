@@ -1,0 +1,26 @@
+# MJR Digital
+
+> MJR Digital arma automatizaciones con IA para profesionales y negocios de zona sur de Buenos Aires (Hudson, Berazategui, Quilmes y Florencio Varela): un agente de WhatsApp que contesta las 24 horas, da turnos, manda recordatorios y toma pedidos, más páginas web conectadas al agente. Lo atiende Joel Rodriguez, desde Hudson.
+
+- Pensado para contadores, abogados, consultorios y negocios que no llegan a contestar el WhatsApp mientras atienden.
+- Se puede probar el agente 15 días gratis, sin seña.
+- Hay tres combos (Arranque, Básico y Completo). Los precios son a medida y se consultan por WhatsApp.
+- Contacto: WhatsApp +54 9 11 4409-1981 (https://wa.me/5491144091981).
+
+## Páginas importantes
+
+- [Inicio](https://mjrdigital.net/): qué hace MJR Digital, para quién y cómo funciona el agente
+- [Servicios](https://mjrdigital.net/#servicios): agente de WhatsApp con IA 24 h, turnos automáticos, recordatorios y seguimiento, pedidos y cobros con Mercado Pago, catálogo o tienda con panel propio, página web conectada al agente y seguimiento de pedidos
+- [Cómo trabajamos](https://mjrdigital.net/#como): los pasos para dejar el agente andando
+- [Combos y precios](https://mjrdigital.net/#precios): Arranque, Básico y Completo, con precio a medida
+- [Preguntas frecuentes](https://mjrdigital.net/#faq): qué hace falta para empezar, cómo es la prueba de 15 días, hosting, dominio y cambios
+- [Contacto](https://mjrdigital.net/#contacto): WhatsApp +54 9 11 4409-1981
+
+## Clientes
+
+- [Tinta Fundida](https://mjrdigital.net/tinta-fundida/): taller de impresión 3D
+- [Lubit](https://mjrdigital.net/lubit/): venta y reparación de celulares, con turnos
+
+## Opcional
+
+- [Política de privacidad](https://mjrdigital.net/privacidad/)
