@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Niebla Alta · Cabaña entre bosques y montañas</title>
+<meta name="description" content="Niebla Alta: una cabaña de madera entre bosques y montañas, con hogar a leña, hot tub y cielo de estrellas. Consultá disponibilidad por WhatsApp.">
+<meta name="theme-color" content="#0b100e">
+<meta property="og:title" content="Niebla Alta · Dormí adentro del bosque">
+<meta property="og:description" content="Cabaña de madera entre bosques y montañas, con hogar a leña, hot tub y cielo de estrellas.">
+<meta property="og:image" content="fotos/cabana-noche.webp">
+<link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fotos/cabana-noche.webp" as="image">
+<link rel="stylesheet" href="vendor/lenis.css">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b100e'/%3E%3Cpath d='M32 10 12 34h10L10 50h44L42 34h10z' fill='%23e8a35c'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<!-- Barra superior -->
+<header class="topbar" id="topbar">
+  <a class="brand" href="#inicio" data-cfg="nombre">Niebla Alta</a>
+  <nav class="topnav" aria-label="Secciones">
+    <a href="#cabana">La cabaña</a>
+    <a href="#adentro">Adentro</a>
+    <a href="#tarifas">Tarifas</a>
+    <a class="topnav-cta" href="#reservar">Consultar fechas</a>
+  </nav>
+</header>
+
+<main>
+  <!-- 1 · Entrada 3D: bosque nocturno que termina en la foto de la cabaña -->
+  <section class="intro" id="inicio" aria-label="Bienvenida">
+    <div class="intro-sticky">
+      <canvas id="bosque" aria-hidden="true"></canvas>
+      <div class="intro-photo" id="introPhoto">
+        <img src="fotos/cabana-noche.webp" alt="La cabaña iluminada de noche, rodeada de árboles y bajo las estrellas" fetchpriority="high">
+      </div>
+      <div class="intro-shade"></div>
+
+      <div class="intro-copy intro-copy--start" id="introStart">
+        <p class="eyebrow" data-cfg="ubicacion">Entre bosques y montañas</p>
+        <h1 class="display" data-cfg-html="frase">Dormí adentro<br><em>del bosque</em></h1>
+        <p class="scroll-hint"><span></span>Bajá despacio</p>
+      </div>
+
+      <div class="intro-copy intro-copy--end" id="introEnd">
+        <p class="eyebrow">Bienvenido a</p>
+        <p class="display display--name" data-cfg="nombre">Niebla Alta</p>
+        <p class="lead" data-cfg="bajada">Una cabaña de madera, un hogar encendido y el bosque entero para vos.</p>
+        <a class="btn btn--warm" href="#reservar">Ver disponibilidad</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · La cabaña: noche, atardecer, día -->
+  <section class="moments" id="cabana" aria-labelledby="cabana-t">
+    <div class="moments-stage">
+      <img class="moment is-on" data-moment="noche" src="fotos/cabana-noche.webp" alt="La cabaña de noche" loading="lazy">
+      <img class="moment" data-moment="atardecer" src="fotos/cabana-atardecer.webp" alt="La cabaña al atardecer" loading="lazy">
+      <img class="moment" data-moment="dia" src="fotos/cabana-dia.webp" alt="La cabaña de día" loading="lazy">
+      <div class="moments-shade"></div>
+    </div>
+    <div class="moments-copy wrap">
+      <p class="eyebrow" data-reveal>La cabaña</p>
+      <h2 class="title" id="cabana-t" data-reveal>Cambia con la luz.<br><em>Siempre es refugio.</em></h2>
+      <div class="moments-switch" role="group" aria-label="Ver la cabaña" data-reveal>
+        <button type="button" data-show="noche" aria-pressed="true">De noche</button>
+        <button type="button" data-show="atardecer" aria-pressed="false">Al atardecer</button>
+        <button type="button" data-show="dia" aria-pressed="false">De día</button>
+      </div>
+      <p class="moments-caption" id="momentCaption" aria-live="polite">Las ventanas encendidas y el cielo lleno de estrellas.</p>
+    </div>
+  </section>
+
+  <!-- 3 · Galería horizontal -->
+  <section class="gallery" id="galeria" aria-labelledby="galeria-t">
+    <div class="gallery-pin">
+      <div class="gallery-head wrap">
+        <p class="eyebrow">Alrededores</p>
+        <h2 class="title" id="galeria-t">Todo lo que ves <em>desde el deck</em></h2>
+      </div>
+      <div class="gallery-track" id="galleryTrack"></div>
+      <div class="gallery-progress" aria-hidden="true"><span id="galleryBar"></span></div>
+    </div>
+  </section>
+
+  <!-- 4 · Adentro -->
+  <section class="inside" id="adentro" aria-labelledby="adentro-t">
+    <div class="wrap inside-head">
+      <p class="eyebrow" data-reveal>Adentro</p>
+      <h2 class="title" id="adentro-t" data-reveal>Madera, fuego <em>y silencio</em></h2>
+    </div>
+    <div id="insideRooms"></div>
+  </section>
+
+  <!-- 5 · Comodidades, capacidad y distancias -->
+  <section class="amenities wrap" id="comodidades" aria-labelledby="comodidades-t">
+    <p class="eyebrow" data-reveal>Comodidades</p>
+    <h2 class="title" id="comodidades-t" data-reveal>Pensada para <em>no tener que salir</em></h2>
+    <ul class="amenity-grid" id="amenityGrid"></ul>
+    <div class="facts">
+      <div class="facts-card" data-reveal>
+        <h3>Capacidad</h3>
+        <ul id="capacityList" class="facts-list"></ul>
+      </div>
+      <div class="facts-card" data-reveal>
+        <h3>Distancias</h3>
+        <ul id="distanceList" class="facts-list facts-list--dist"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · Tarifas -->
+  <section class="rates" id="tarifas" aria-labelledby="tarifas-t">
+    <div class="wrap">
+      <p class="eyebrow" data-reveal>Tarifas</p>
+      <h2 class="title" id="tarifas-t" data-reveal>Precio por noche, <em>según la temporada</em></h2>
+      <div class="rate-grid" id="rateGrid"></div>
+      <p class="rates-note" id="ratesNote" data-reveal></p>
+    </div>
+  </section>
+
+  <!-- 7 · Calendario y consulta por WhatsApp -->
+  <section class="booking wrap" id="reservar" aria-labelledby="reservar-t">
+    <p class="eyebrow" data-reveal>Disponibilidad</p>
+    <h2 class="title" id="reservar-t" data-reveal>Elegí tus fechas <em>y escribinos</em></h2>
+    <p class="lead" data-reveal>Marcá el día que llegás y el día que te vas. Te armamos el mensaje para WhatsApp con todo listo.</p>
+
+    <div class="booking-box" data-reveal>
+      <div class="cal">
+        <div class="cal-head">
+          <button type="button" class="cal-nav" id="calPrev" aria-label="Mes anterior">‹</button>
+          <p class="cal-month" id="calMonth" aria-live="polite"></p>
+          <button type="button" class="cal-nav" id="calNext" aria-label="Mes siguiente">›</button>
+        </div>
+        <div class="cal-week" aria-hidden="true"><span>Lu</span><span>Ma</span><span>Mi</span><span>Ju</span><span>Vi</span><span>Sá</span><span>Do</span></div>
+        <div class="cal-grid" id="calGrid" role="grid"></div>
+      </div>
+
+      <div class="booking-side">
+        <div class="booking-dates">
+          <div><span class="label">Llegada</span><strong id="bkIn">Elegí un día</strong></div>
+          <div><span class="label">Salida</span><strong id="bkOut">—</strong></div>
+        </div>
+        <label class="guests">
+          <span class="label">Huéspedes</span>
+          <select id="bkGuests"></select>
+        </label>
+        <div class="booking-total" id="bkTotal" aria-live="polite">Elegí las fechas para ver el estimado.</div>
+        <a class="btn btn--wa" id="bkSend" href="#" target="_blank" rel="noopener" aria-disabled="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .3-3.4-.7-2.9-1.2-4.7-4.1-4.8-4.3-.1-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.4.1.1.1.7-.1 1.3Z"/></svg>
+          Consultar por WhatsApp
+        </a>
+        <p class="booking-fine">Es una consulta, no una reserva. Te confirmamos disponibilidad y seña por WhatsApp.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 · Testimonios -->
+  <section class="reviews" id="opiniones" aria-labelledby="opiniones-t">
+    <div class="wrap">
+      <p class="eyebrow" data-reveal>Quienes ya vinieron</p>
+      <h2 class="title" id="opiniones-t" data-reveal>Lo que nos <em>dejaron escrito</em></h2>
+      <div class="review-grid" id="reviewGrid"></div>
+    </div>
+  </section>
+
+  <!-- 9 · Cierre -->
+  <section class="closing" aria-label="Reservá">
+    <img class="closing-bg" src="fotos/bosque-niebla.webp" alt="" loading="lazy">
+    <div class="closing-shade"></div>
+    <div class="closing-copy wrap">
+      <p class="display display--sm" data-reveal>El bosque <em>te está esperando</em></p>
+      <a class="btn btn--warm" href="#reservar" data-reveal>Consultar fechas</a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <div>
+      <p class="footer-brand" data-cfg="nombre">Niebla Alta</p>
+      <p data-cfg="ubicacion">Entre bosques y montañas</p>
+      <p><a id="footerWa" href="#" target="_blank" rel="noopener" data-cfg="whatsappVisible">+54 9 11 0000-0000</a></p>
+    </div>
+    <div class="credits">
+      <p class="label">Fotos</p>
+      <ul id="creditList"></ul>
+    </div>
+  </div>
+  <p class="wrap footer-demo">Sitio de demostración con datos de ejemplo · Diseño y desarrollo: <a href="https://mjrdigital.net" target="_blank" rel="noopener">MJR Digital</a></p>
+</footer>
+
+<!-- WhatsApp flotante -->
+<a class="wa-float" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .3-3.4-.7-2.9-1.2-4.7-4.1-4.8-4.3-.1-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.4.1.1.1.7-.1 1.3Z"/></svg>
+</a>
+
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js" defer></script>
+<script src="vendor/lenis.min.js" defer></script>
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
