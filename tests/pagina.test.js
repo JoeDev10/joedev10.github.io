@@ -50,11 +50,11 @@ describe("tarjetas de servicios", () => {
     ]);
   });
 
-  it("Tinta Fundida y Lubit figuran como clientes, no como demos", () => {
+  it("Tinta Fundida, Lubit y AMG Frío figuran como clientes, no como demos", () => {
     const seccion = doc.getElementById("demos");
     expect(seccion.textContent).not.toMatch(/\bdemos?\b/i);
     const etiquetas = [...seccion.querySelectorAll(".work-info span")].map((s) => s.textContent);
-    expect(etiquetas).toEqual(["cliente · impresión 3D", "cliente · celulares y turnos"]);
+    expect(etiquetas).toEqual(["cliente · impresión 3D", "cliente · celulares y turnos", "cliente · refrigeración y climatización"]);
     expect(doc.body.textContent).not.toMatch(/no clientes/i);
   });
 
